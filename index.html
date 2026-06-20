@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cachito de Cielo - Menú</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Cachito de Cielo — Postres Artesanales</title>
+    <meta name="description"
+        content="Postres artesanales creados para elevar tu día. Carlotas en vaso y mini pays horneados en Cuernavaca.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            /* Paleta de Colores de Cachito de Cielo */
             --vanilla: #FFF7E6;
             --blush: #F7C8D3;
             --rosewood: #B46A72;
@@ -16,331 +20,990 @@
             --midnight: #2D3A47;
         }
 
-        body {
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
             background-color: var(--vanilla);
             color: var(--midnight);
             font-family: 'Outfit', sans-serif;
-            /* Patrón vintage minimalista sutil de fondo */
-            background-image: radial-gradient(var(--misty) 0.8px, transparent 0.8px);
-            background-size: 25px 25px;
-            background-attachment: fixed;
+            overflow-x: hidden;
         }
 
-        header {
-            text-align: center;
-            padding: 5rem 1rem 3rem;
-        }
-
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-            margin: 0;
-        }
-
-        h1 {
-            font-size: 4rem;
-            color: var(--midnight);
-            letter-spacing: 1px;
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
             position: relative;
-            display: inline-block;
-        }
-
-        h1::after {
-            content: '☁️';
-            position: absolute;
-            top: -20px;
-            right: -40px;
-            font-size: 1.8rem;
-            animation: float 4s ease-in-out infinite;
-        }
-        h1::before {
-            content: '☁️';
-            position: absolute;
-            top: -5px;
-            left: -40px;
-            font-size: 1.4rem;
-            animation: float 5s ease-in-out infinite reverse;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            color: var(--rosewood);
-            margin-top: 1rem;
-            font-weight: 400;
-            font-style: italic;
-        }
-
-        .menu-container {
-            max-width: 900px;
-            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(160deg, #1a232c 0%, var(--midnight) 40%, #3a4a5a 100%);
+            overflow: hidden;
             padding: 2rem;
-            display: grid;
-            gap: 3.5rem;
         }
 
-        .category {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(169, 183, 198, 0.4);
-            border-radius: 30px 30px 5px 5px;
-            padding: 3rem 2.5rem;
-            position: relative;
-            box-shadow: 0 15px 35px rgba(45, 58, 71, 0.05);
-        }
-
-        .category-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 2.5rem;
-            color: var(--rosewood);
-            position: relative;
-            padding-bottom: 1rem;
-        }
-        
-        .category-title::after {
+        /* Patrón de puntos flotantes en el hero */
+        .hero::before {
             content: '';
             position: absolute;
-            bottom: 0;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 247, 230, 0.07) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 1;
+        }
+
+        /* Efecto de resplandor rosa */
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(247, 200, 211, 0.15) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 1;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--sage);
+            border: 1px solid rgba(168, 181, 138, 0.4);
+            padding: 8px 25px;
+            border-radius: 30px;
+            margin-bottom: 2rem;
+            animation: fadeDown 1s ease-out;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 7rem;
+            font-weight: 700;
+            color: var(--vanilla);
+            line-height: 0.95;
+            margin-bottom: 0.5rem;
+            animation: fadeUp 1s ease-out;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-title .de {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: var(--blush);
+            display: block;
+            margin: -5px 0 5px;
+            font-weight: 400;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--misty);
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-top: 1rem;
+            animation: fadeUp 1.2s ease-out;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blush), transparent);
+            margin: 1.5rem auto;
+            animation: fadeUp 1.4s ease-out;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, var(--blush), var(--rosewood));
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(180, 106, 114, 0.4);
+            transition: all 0.4s ease;
+            animation: fadeUp 1.6s ease-out;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(180, 106, 114, 0.5);
+        }
+
+        /* Nubes en el hero */
+        .hero-clouds {
+            position: absolute;
+            bottom: -10px;
             left: 50%;
             transform: translateX(-50%);
-            width: 80px;
-            height: 2px;
-            background-color: var(--blush);
+            width: 110%;
+            max-width: 1100px;
+            z-index: 2;
+            opacity: 0.85;
+            filter: drop-shadow(0 -5px 15px rgba(0, 0, 0, 0.2));
+            animation: floatClouds 10s ease-in-out infinite;
+        }
+
+        @keyframes floatClouds {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-12px);
+            }
+        }
+
+        /* Nubes decorativas flotantes */
+        .floating-cloud {
+            position: absolute;
+            opacity: 0.06;
+            z-index: 1;
+            filter: blur(1px);
+        }
+
+        .fc1 {
+            top: 15%;
+            left: 5%;
+            width: 180px;
+            animation: driftRight 20s linear infinite;
+        }
+
+        .fc2 {
+            top: 30%;
+            right: 8%;
+            width: 120px;
+            animation: driftLeft 25s linear infinite;
+        }
+
+        .fc3 {
+            top: 60%;
+            left: 12%;
+            width: 100px;
+            animation: driftRight 30s linear infinite;
+        }
+
+        @keyframes driftRight {
+            0% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(40px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes driftLeft {
+            0% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(-40px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           SECCIÓN DE TRANSICIÓN
+           ============================================ */
+        .wave-transition {
+            height: 80px;
+            background: var(--vanilla);
+            margin-top: -1px;
+            position: relative;
+        }
+
+        .wave-transition::before {
+            content: '';
+            position: absolute;
+            top: -79px;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: var(--vanilla);
+            clip-path: ellipse(55% 100% at 50% 100%);
+            z-index: 3;
+        }
+
+        /* ============================================
+           MENÚ CONTAINER
+           ============================================ */
+        .menu-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem 5rem;
+        }
+
+        .section-intro {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--midnight);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-intro p {
+            color: var(--rosewood);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 1.5rem 0;
+        }
+
+        .ornament-line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--blush));
+        }
+
+        .ornament-line:last-child {
+            background: linear-gradient(90deg, var(--blush), transparent);
+        }
+
+        .ornament-diamond {
+            width: 8px;
+            height: 8px;
+            background: var(--blush);
+            transform: rotate(45deg);
+        }
+
+        /* ============================================
+           CATEGORÍA
+           ============================================ */
+        .category {
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon-carlota {
+            background: linear-gradient(135deg, var(--blush), #f0a0b5);
+        }
+
+        .icon-pay {
+            background: linear-gradient(135deg, var(--sage), #8ea06e);
+        }
+
+        .category-header h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--midnight);
         }
 
         .category-desc {
-            text-align: center; 
-            color: var(--sage); 
-            margin-top: -1.5rem; 
-            margin-bottom: 2.5rem; 
-            font-style: italic;
             font-size: 1.05rem;
+            color: #888;
+            margin-bottom: 2rem;
+            padding-left: 90px;
+            font-style: italic;
+        }
+
+        /* ============================================
+           ITEMS DEL MENÚ
+           ============================================ */
+        .items-grid {
+            display: grid;
+            gap: 1.2rem;
         }
 
         .menu-item {
-            margin-bottom: 2rem;
-            padding: 1.8rem;
-            border-radius: 15px;
-            transition: all 0.3s ease;
-            position: relative;
+            display: flex;
             background: #fff;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(0, 0, 0, 0.04);
+            position: relative;
         }
 
         .menu-item:hover {
-            transform: translateY(-5px) scale(1.01);
-            box-shadow: 0 12px 30px rgba(45, 58, 71, 0.08);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: transparent;
         }
 
-        .item-header {
+        .item-color-bar {
+            width: 8px;
+            flex-shrink: 0;
+            border-radius: 24px 0 0 24px;
+        }
+
+        .item-body {
+            padding: 1.5rem 1.8rem;
+            flex-grow: 1;
+        }
+
+        .item-top {
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 0.8rem;
-            border-bottom: 1px dashed rgba(169, 183, 198, 0.4);
-            padding-bottom: 0.5rem;
+            align-items: center;
+            margin-bottom: 0.6rem;
         }
 
         .item-name {
-            font-size: 1.4rem;
-            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
             color: var(--midnight);
-            font-family: 'Playfair Display', serif;
-        }
-
-        .item-price {
-            font-weight: 600;
-            color: var(--rosewood);
-            font-size: 1.2rem;
-            font-family: 'Outfit', sans-serif;
-        }
-
-        .item-desc {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: #555;
-        }
-
-        /* Temas de colores de la paleta para los bordes */
-        .theme-misty { border-left: 6px solid var(--misty); }
-        .theme-blush { border-left: 6px solid var(--blush); }
-        .theme-sage { border-left: 6px solid var(--sage); }
-        .theme-midnight { border-left: 6px solid var(--midnight); }
-        .theme-rosewood { border-left: 6px solid var(--rosewood); }
-        .theme-vanilla { border-left: 6px solid #e8dec7; } /* Un poco más oscuro que vanilla para que se note */
-
-        .tag {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 0.2rem 0.6rem;
-            border-radius: 20px;
-            font-weight: 600;
-            margin-left: 10px;
-            font-family: 'Outfit', sans-serif;
-            vertical-align: middle;
-        }
-
-        .tag-special { background: var(--misty); color: var(--midnight); }
-        .tag-new { background: var(--blush); color: var(--midnight); }
-
-        footer {
-            text-align: center; 
-            padding: 3rem 2rem; 
-            font-size: 1rem; 
-            color: var(--midnight);
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-        }
-
-        .whatsapp-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background-color: var(--sage);
-            color: #fff;
-            padding: 15px 25px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            box-shadow: 0 5px 15px rgba(168, 181, 138, 0.4);
-            transition: all 0.3s ease;
             display: flex;
             align-items: center;
             gap: 10px;
-            z-index: 1000;
+            flex-wrap: wrap;
         }
 
-        .whatsapp-btn:hover {
+        .item-price {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 30px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .item-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        /* Tag badges */
+        .tag {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .tag-special {
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #5a3e00;
+            box-shadow: 0 3px 10px rgba(255, 170, 0, 0.3);
+        }
+
+        .tag-oreo {
+            background: linear-gradient(135deg, #333, #111);
+            color: #fff;
+        }
+
+        /* Colores por sabor */
+        .color-mazapan {
+            background: linear-gradient(180deg, var(--misty), #8496ab);
+        }
+
+        .price-mazapan {
+            background: linear-gradient(135deg, var(--misty), #7a8fa3);
+        }
+
+        .color-limon {
+            background: linear-gradient(180deg, var(--sage), #8ea06e);
+        }
+
+        .price-limon {
+            background: linear-gradient(135deg, var(--sage), #8ea06e);
+        }
+
+        .color-fresa {
+            background: linear-gradient(180deg, var(--blush), #f0a0b5);
+        }
+
+        .price-fresa {
+            background: linear-gradient(135deg, var(--rosewood), #a05060);
+        }
+
+        .color-mango {
+            background: linear-gradient(180deg, #f5c882, #e8a84a);
+        }
+
+        .price-mango {
+            background: linear-gradient(135deg, #e8a84a, #d4903a);
+        }
+
+        .color-clasico {
+            background: linear-gradient(180deg, #e8dec7, #d4c9a8);
+        }
+
+        .price-clasico {
+            background: linear-gradient(135deg, #bfac82, #a8956a);
+        }
+
+        .color-zarzamora {
+            background: linear-gradient(180deg, #8a6b8a, #6d4f6d);
+        }
+
+        .price-zarzamora {
+            background: linear-gradient(135deg, #8a6b8a, #6d4f6d);
+        }
+
+        .color-oreo {
+            background: linear-gradient(180deg, var(--midnight), #1a232c);
+        }
+
+        .price-oreo {
+            background: linear-gradient(135deg, var(--midnight), #111);
+        }
+
+        /* Hover glow por color */
+        .menu-item:hover .color-mazapan {
+            box-shadow: 8px 0 20px rgba(169, 183, 198, 0.3);
+        }
+
+        .menu-item:hover .color-limon {
+            box-shadow: 8px 0 20px rgba(168, 181, 138, 0.3);
+        }
+
+        .menu-item:hover .color-fresa {
+            box-shadow: 8px 0 20px rgba(247, 200, 211, 0.4);
+        }
+
+        .menu-item:hover .color-mango {
+            box-shadow: 8px 0 20px rgba(245, 200, 130, 0.4);
+        }
+
+        .menu-item:hover .color-clasico {
+            box-shadow: 8px 0 20px rgba(232, 222, 199, 0.4);
+        }
+
+        .menu-item:hover .color-zarzamora {
+            box-shadow: 8px 0 20px rgba(138, 107, 138, 0.3);
+        }
+
+        .menu-item:hover .color-oreo {
+            box-shadow: 8px 0 20px rgba(45, 58, 71, 0.3);
+        }
+
+        /* ============================================
+           BANNER DE CONTACTO
+           ============================================ */
+        .contact-banner {
+            background: linear-gradient(135deg, var(--midnight) 0%, #1a232c 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            text-align: center;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 247, 230, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .contact-banner h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--vanilla);
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .contact-banner p {
+            color: var(--misty);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            position: relative;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .link-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .link-whatsapp:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(168, 181, 138, 0.6);
-            background-color: #96a378;
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
         }
 
-        @media (max-width: 600px) {
-            h1 { font-size: 2.8rem; }
-            .menu-container { padding: 1rem; }
-            .category { padding: 2rem 1.5rem; border-radius: 20px 20px 5px 5px;}
-            .item-header { flex-direction: column; border-bottom: none; }
-            .item-price { margin-top: 0.5rem; }
+        .link-instagram {
+            background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(220, 39, 67, 0.3);
+        }
+
+        .link-instagram:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(220, 39, 67, 0.4);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            color: var(--rosewood);
+            font-size: 0.95rem;
+        }
+
+        footer .firma {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: var(--rosewood);
+            margin-bottom: 0.3rem;
+        }
+
+        /* ============================================
+           BOTÓN FLOTANTE WHATSAPP
+           ============================================ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.55);
+        }
+
+        .whatsapp-float::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid rgba(37, 211, 102, 0.3);
+            animation: waPulse 2s ease-out infinite;
+        }
+
+        @keyframes waPulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 4.5rem;
+            }
+
+            .hero-title .de {
+                font-size: 3rem;
+            }
+
+            .category-header h3 {
+                font-size: 2rem;
+            }
+
+            .category-desc {
+                padding-left: 0;
+                margin-top: 0.5rem;
+            }
+
+            .category-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-banner {
+                padding: 2rem 1.5rem;
+            }
+
+            .contact-banner h3 {
+                font-size: 1.8rem;
+            }
+
+            .section-intro h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .hero-title .de {
+                font-size: 2.2rem;
+            }
+
+            .item-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .menu-section {
+                padding: 0 1rem 3rem;
+            }
+
+            .category-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.5rem;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <header>
-        <h1>Cachito de Cielo</h1>
-        <div class="subtitle">Postres artesanales creados para elevar tu día.</div>
-    </header>
+    <!-- ====== HERO ====== -->
+    <section class="hero">
+        <div class="hero-glow"></div>
 
-    <div class="menu-container">
-        
-        <!-- SECCIÓN DE CARLOTAS -->
-        <section class="category">
-            <h2 class="category-title">Carlotas en Vaso</h2>
+        <!-- Nubes decorativas flotantes -->
+        <img src="nubes.png" alt="" class="floating-cloud fc1">
+        <img src="nubes.png" alt="" class="floating-cloud fc2">
+        <img src="nubes.png" alt="" class="floating-cloud fc3">
+
+
+        <div class="hero-content">
+            <div class="hero-badge">Postres Artesanales</div>
+            <h1 class="hero-title">
+                Cachito
+                <span class="de">de</span>
+                Cielo
+            </h1>
+            <div class="hero-divider"></div>
+            <p class="hero-subtitle">Creados para elevar tu día</p>
+            <a href="#menu" class="hero-cta">Ver Nuestro Menú</a>
+        </div>
+
+
+    </section>
+
+    <!-- ====== TRANSICIÓN ====== -->
+    <div class="wave-transition"></div>
+
+    <!-- ====== MENÚ ====== -->
+    <main class="menu-section" id="menu">
+
+        <div class="section-intro">
+            <h2>Nuestro Menú</h2>
+            <div class="ornament">
+                <span class="ornament-line"></span>
+                <span class="ornament-diamond"></span>
+                <span class="ornament-line"></span>
+            </div>
+            <p>Cada postre es preparado con ingredientes frescos y mucho amor.</p>
+        </div>
+
+        <!-- ====== CARLOTAS ====== -->
+        <div class="category">
+            <div class="category-header">
+                <div class="category-icon icon-carlota">🥄</div>
+                <h3>Carlotas en Vaso</h3>
+            </div>
             <p class="category-desc">Capas de suavidad y texturas que te llevarán a las nubes.</p>
-            
-            <div class="menu-item theme-misty">
-                <div class="item-header">
-                    <div class="item-name">Cielo de Mazapán <span class="tag tag-special">Especial</span></div>
-                    <div class="item-price">$40</div>
+
+            <div class="items-grid">
+                <div class="menu-item">
+                    <div class="item-color-bar color-mazapan"></div>
+                    <div class="item-body">
+                        <div class="item-top">
+                            <div class="item-name">Cielo de Mazapán <span class="tag tag-special">Especial</span></div>
+                            <div class="item-price price-mazapan">$40</div>
+                        </div>
+                        <div class="item-desc">Capas de galleta suave perfectamente hidratadas, mousse ligero de crema
+                            batida y auténtico mazapán de cacahuate. Coronada con un copete de nuestra exclusiva crema
+                            azul cielo y lluvia de mazapán.</div>
+                    </div>
                 </div>
-                <div class="item-desc">Capas de galleta suave perfectamente hidratadas, mousse ligero de crema batida y auténtico mazapán de cacahuate. Coronada con un copete de nuestra exclusiva crema azul cielo y lluvia de mazapán.</div>
-            </div>
 
-            <div class="menu-item theme-sage">
-                <div class="item-header">
-                    <div class="item-name">Brisa de Limón</div>
-                    <div class="item-price">$30</div>
+                <div class="menu-item">
+                    <div class="item-color-bar color-limon"></div>
+                    <div class="item-body">
+                        <div class="item-top">
+                            <div class="item-name">Brisa de Limón</div>
+                            <div class="item-price price-limon">$30</div>
+                        </div>
+                        <div class="item-desc">Nuestra versión elevada de la receta tradicional. Cremosidad cítrica
+                            perfecta intercalada con galleta de vainilla, decorada con un toque de ralladura fresca.
+                        </div>
+                    </div>
                 </div>
-                <div class="item-desc">Nuestra versión elevada de la receta tradicional. Cremosidad cítrica perfecta intercalada con galleta de vainilla, decorada con un toque de ralladura fresca.</div>
-            </div>
 
-            <div class="menu-item theme-blush">
-                <div class="item-header">
-                    <div class="item-name">Atardecer de Fresa</div>
-                    <div class="item-price">$35</div>
+                <div class="menu-item">
+                    <div class="item-color-bar color-fresa"></div>
+                    <div class="item-body">
+                        <div class="item-top">
+                            <div class="item-name">Atardecer de Fresa</div>
+                            <div class="item-price price-fresa">$35</div>
+                        </div>
+                        <div class="item-desc">Un abrazo dulce. Capas de crema batida suave infusionada con fresas
+                            naturales y trozos de galleta para la textura ideal.</div>
+                    </div>
                 </div>
-                <div class="item-desc">Un abrazo dulce. Capas de crema batida suave infusionada con fresas naturales y trozos de galleta para la textura ideal.</div>
-            </div>
-            
-            <div class="menu-item theme-rosewood">
-                <div class="item-header">
-                    <div class="item-name">Rayo de Mango</div>
-                    <div class="item-price">$35</div>
+
+                <div class="menu-item">
+                    <div class="item-color-bar color-mango"></div>
+                    <div class="item-body">
+                        <div class="item-top">
+                            <div class="item-name">Rayo de Mango</div>
+                            <div class="item-price price-mango">$35</div>
+                        </div>
+                        <div class="item-desc">Frescura tropical en cada cucharada. Suave crema de mango entre capas de
+                            galleta, logrando el equilibrio perfecto de acidez y dulzor.</div>
+                    </div>
                 </div>
-                <div class="item-desc">Frescura tropical en cada cucharada. Suave crema de mango entre capas de galleta, logrando el equilibrio perfecto de acidez y dulzor.</div>
             </div>
+        </div>
 
-        </section>
+        <!-- ====== MINI PAYS ====== -->
+        <div class="category">
+            <div class="category-header">
+                <div class="category-icon icon-pay">🥧</div>
+                <h3>Mini Pays Horneados</h3>
+            </div>
+            <p class="category-desc">Base crujiente, relleno denso y cremoso. Horneados lentamente al estilo
+                tradicional.</p>
 
-        <!-- SECCIÓN DE MINI PAYS -->
-        <section class="category">
-            <h2 class="category-title">Mini Pays Horneados</h2>
-            <p class="category-desc">Base crujiente, relleno denso y cremoso. Horneados lentamente.</p>
-
-            <div class="menu-item theme-vanilla">
-                <div class="item-header">
-                    <div class="item-name">Nube Clásica</div>
-                    <div class="item-price">$25</div>
+            <div class="items-grid">
+                <div class="menu-item">
+                    <div class="item-color-bar color-clasico"></div>
+                    <div class="item-body">
+                        <div class="item-top">
+                            <div class="item-name">Nube Clásica</div>
+                            <div class="item-price price-clasico">$25</div>
+                        </div>
+                        <div class="item-desc">Nuestro pay de queso horneado en su versión más pura. Sencillo, elegante
+                            y con una textura aterciopelada que se deshace en la boca.</div>
+                    </div>
                 </div>
-                <div class="item-desc">Nuestro pay de queso horneado en su versión más pura. Sencillo, elegante y con una textura aterciopelada que se deshace en la boca.</div>
-            </div>
 
-            <div class="menu-item theme-midnight">
-                <div class="item-header">
-                    <div class="item-name">Suspiro de Zarzamora</div>
-                    <div class="item-price">$30</div>
+                <div class="menu-item">
+                    <div class="item-color-bar color-zarzamora"></div>
+                    <div class="item-body">
+                        <div class="item-top">
+                            <div class="item-name">Suspiro de Zarzamora</div>
+                            <div class="item-price price-zarzamora">$30</div>
+                        </div>
+                        <div class="item-desc">La cremosidad de nuestro queso horneado coronada con una compota rústica
+                            de zarzamora hecha en casa. El contraste perfecto.</div>
+                    </div>
                 </div>
-                <div class="item-desc">La cremosidad de nuestro queso horneado coronada con una compota rústica de zarzamora hecha en casa. El contraste perfecto.</div>
-            </div>
 
-            <div class="menu-item theme-blush">
-                <div class="item-header">
-                    <div class="item-name">Beso de Fresa</div>
-                    <div class="item-price">$30</div>
+                <div class="menu-item">
+                    <div class="item-color-bar color-fresa"></div>
+                    <div class="item-body">
+                        <div class="item-top">
+                            <div class="item-name">Beso de Fresa</div>
+                            <div class="item-price price-fresa">$30</div>
+                        </div>
+                        <div class="item-desc">Toda la riqueza de nuestra receta original, resaltada con una cubierta de
+                            mermelada artesanal de fresa con trozos naturales.</div>
+                    </div>
                 </div>
-                <div class="item-desc">Toda la riqueza de nuestra receta original, resaltada con una cubierta de mermelada artesanal de fresa con trozos naturales.</div>
-            </div>
 
-            <div class="menu-item theme-sage">
-                <div class="item-header">
-                    <div class="item-name">Sol de Mango</div>
-                    <div class="item-price">$30</div>
+                <div class="menu-item">
+                    <div class="item-color-bar color-mango"></div>
+                    <div class="item-body">
+                        <div class="item-top">
+                            <div class="item-name">Sol de Mango</div>
+                            <div class="item-price price-mango">$30</div>
+                        </div>
+                        <div class="item-desc">Nuestra base de queso crema horneada, iluminada con el dulzor vibrante de
+                            nuestra jalea rústica de mango.</div>
+                    </div>
                 </div>
-                <div class="item-desc">Nuestra base de queso crema horneada, iluminada con el dulzor vibrante de nuestra jalea rústica de mango.</div>
-            </div>
 
-            <div class="menu-item theme-midnight" style="border-left: 6px solid #000;">
-                <div class="item-header">
-                    <div class="item-name">Noche Estrellada <span class="tag tag-new">Oreo</span></div>
-                    <div class="item-price">$35</div>
+                <div class="menu-item">
+                    <div class="item-color-bar color-oreo"></div>
+                    <div class="item-body">
+                        <div class="item-top">
+                            <div class="item-name">Noche Estrellada <span class="tag tag-oreo">Oreo</span></div>
+                            <div class="item-price price-oreo">$35</div>
+                        </div>
+                        <div class="item-desc">Costra negra crujiente 100% de galleta Oreo, relleno denso de queso crema
+                            y lluvia de galleta triturada. Un juego de texturas inigualable.</div>
+                    </div>
                 </div>
-                <div class="item-desc">Costra negra crujiente 100% de galleta Oreo, relleno denso de queso crema y lluvia de galleta triturada. Un juego de texturas inigualable.</div>
             </div>
+        </div>
 
-        </section>
-        
-        <footer>
-            Hecho con amor por Sarahi y Oswaldo.<br>
-            <a href="https://instagram.com/cachitodecielo_1323" target="_blank" style="color: var(--rosewood); text-decoration: none; margin-top: 15px; display: inline-block; font-size: 1.1rem;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 5px;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                @cachitodecielo_1323
-            </a>
-        </footer>
-    </div>
+        <!-- ====== BANNER CONTACTO ====== -->
+        <div class="contact-banner">
+            <h3>¿Se te antojó?</h3>
+            <p>Haz tu pedido y te lo preparamos con todo nuestro cariño.</p>
+            <div class="contact-links">
+                <a href="https://wa.me/527772872695?text=Hola,%20me%20gustaría%20hacer%20un%20pedido%20de%20Cachito%20de%20Cielo%20☁️"
+                    class="contact-link link-whatsapp" target="_blank">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                        <path
+                            d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.68-1.318A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.726-5.988-1.956l-.418-.312-2.774.781.728-2.664-.343-.545A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z" />
+                    </svg>
+                    Hacer Pedido
+                </a>
+                <a href="https://www.instagram.com/cachitodecielo_1323" class="contact-link link-instagram"
+                    target="_blank">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                    </svg>
+                    @cachitodecielo_1323
+                </a>
+            </div>
+        </div>
 
-    <!-- Botón de WhatsApp flotante -->
-    <a href="https://wa.me/527772872695?text=Hola,%20me%20gustaría%20hacer%20un%20pedido%20de%20Cachito%20de%20Cielo%20%E2%98%81%EF%B8%8F" class="whatsapp-btn" target="_blank">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-        Hacer Pedido
+    </main>
+
+    <!-- ====== FOOTER ====== -->
+    <footer>
+        <div class="firma">Sarahi & Oswaldo</div>
+        <p>Hecho con amor, un cachito a la vez.</p>
+    </footer>
+
+    <!-- ====== BOTÓN FLOTANTE WA ====== -->
+    <a href="https://wa.me/527772872695?text=Hola,%20me%20gustaría%20hacer%20un%20pedido%20de%20Cachito%20de%20Cielo%20☁️"
+        class="whatsapp-float" target="_blank" title="Hacer pedido por WhatsApp">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+            <path
+                d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.68-1.318A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.726-5.988-1.956l-.418-.312-2.774.781.728-2.664-.343-.545A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z" />
+        </svg>
     </a>
+
 </body>
+
 </html>
