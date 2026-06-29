@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunidad - Cachito de Cielo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vanilla: #FFF7E6;
+            --blush: #F7C8D3;
+            --rosewood: #B46A72;
+            --sage: #A8B58A;
+            --misty: #A9B7C6;
+            --midnight: #2D3A47;
+            --bg-light: #f4f6f8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--vanilla);
+            color: var(--midnight);
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center; margin-bottom: 30px; margin-top: 20px;
+        }
+        .header h1 { color: var(--rosewood); font-size: 2.2rem; }
+        .header p { color: #888; margin-top: 5px; }
+
+        .card {
+            background: #fff; padding: 25px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 30px; max-width: 500px; margin-left: auto; margin-right: auto;
+        }
+
+        .card h2 { font-size: 1.4rem; margin-bottom: 15px; color: var(--midnight); border-bottom: 2px solid var(--vanilla); padding-bottom: 10px;}
+        
+        /* Voting Styles */
+        .vote-option {
+            display: block; padding: 15px; border: 2px solid #eee; border-radius: 12px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; font-weight: 500;
+        }
+        .vote-option:hover { border-color: var(--misty); background: var(--bg-light); }
+        .vote-option input { margin-right: 10px; accent-color: var(--rosewood); transform: scale(1.2); }
+
+        /* Feedback Styles */
+        .stars { display: flex; gap: 10px; margin-bottom: 15px; justify-content: center; flex-direction: row-reverse;}
+        .stars input { display: none; }
+        .stars label { font-size: 2.5rem; color: #ddd; cursor: pointer; transition: color 0.2s; }
+        .stars label:hover, .stars label:hover ~ label, .stars input:checked ~ label { color: #FFD700; }
+        
+        textarea {
+            width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 12px;
+            font-family: 'Outfit', sans-serif; font-size: 1rem; margin-bottom: 15px;
+            resize: vertical; min-height: 100px;
+        }
+        textarea:focus { outline: none; border-color: var(--sage); }
+
+        .btn-submit {
+            width: 100%; background: var(--rosewood); color: #fff; border: none;
+            padding: 15px; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(180, 106, 114, 0.3); transition: transform 0.1s;
+        }
+        .btn-submit:active { transform: scale(0.98); }
+        .btn-submit.green { background: var(--sage); box-shadow: 0 4px 15px rgba(168, 181, 138, 0.3); }
+        
+        .success-msg { color: var(--sage); text-align: center; font-weight: bold; margin-top: 10px; display: none; }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Cachito de Cielo ☁️</h1>
+        <p>Tu opinión hace la diferencia</p>
+    </div>
+
+    <!-- SECCIÓN DE VOTACIÓN -->
+    <div class="card" id="voteCard">
+        <h2>🗳️ Elige nuestro nuevo sabor de Pay</h2>
+        <p style="margin-bottom: 15px; color: #666; font-size: 0.95rem;">Estamos cocinando algo nuevo. ¡Ayúdanos a elegir qué sabor agregar a nuestro menú!</p>
+        
+        <form id="voteForm">
+            <label class="vote-option">
+                <input type="radio" name="flavor" value="Crema de Avellana" required> Crema de Avellana
+            </label>
+            <label class="vote-option">
+                <input type="radio" name="flavor" value="Cajeta"> Cajeta
+            </label>
+            <label class="vote-option">
+                <input type="radio" name="flavor" value="Durazno"> Durazno
+            </label>
+            <label class="vote-option">
+                <input type="radio" name="flavor" value="Galleta Lotus"> Galleta Lotus
+            </label>
+            <label class="vote-option">
+                <input type="radio" name="flavor" value="Capuchino"> Capuchino
+            </label>
+            
+            <button type="submit" class="btn-submit" style="margin-top: 10px;">Votar ahora</button>
+            <div id="voteSuccess" class="success-msg">¡Gracias por tu voto! 💖</div>
+        </form>
+    </div>
+
+    <!-- SECCIÓN DE OPINIONES -->
+    <div class="card" id="feedbackCard">
+        <h2>⭐ Cuéntanos tu experiencia</h2>
+        <p style="margin-bottom: 15px; color: #666; font-size: 0.95rem;">¿Qué te pareció tu pedido? Queremos escucharte para seguir mejorando.</p>
+        
+        <form id="feedbackForm">
+            <!-- Sistema de estrellas con CSS -->
+            <div class="stars">
+                <input type="radio" name="rating" id="star5" value="5" required><label for="star5">★</label>
+                <input type="radio" name="rating" id="star4" value="4"><label for="star4">★</label>
+                <input type="radio" name="rating" id="star3" value="3"><label for="star3">★</label>
+                <input type="radio" name="rating" id="star2" value="2"><label for="star2">★</label>
+                <input type="radio" name="rating" id="star1" value="1"><label for="star1">★</label>
+            </div>
+            
+            <textarea id="feedComment" placeholder="Escribe aquí tu opinión, sugerencia o mensaje para nosotros..." required></textarea>
+            
+            <button type="submit" class="btn-submit green">Enviar mis comentarios</button>
+            <div id="feedSuccess" class="success-msg">¡Tus comentarios han sido enviados! 🎉</div>
+        </form>
+    </div>
+
+    <!-- FIREBASE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBUwyXlKM5DrKa_UBt65_LBaMyW4OkcQe0",
+            authDomain: "cachitodecielo-843c0.firebaseapp.com",
+            projectId: "cachitodecielo-843c0",
+            storageBucket: "cachitodecielo-843c0.firebasestorage.app",
+            messagingSenderId: "928098493798",
+            appId: "1:928098493798:web:2480fc9f918224a8add4a7",
+            measurementId: "G-HKVRVRX7PY"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Enviar Voto
+        document.getElementById('voteForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "Guardando..."; btn.disabled = true;
+
+            const selectedFlavor = document.querySelector('input[name="flavor"]:checked').value;
+
+            try {
+                await addDoc(collection(db, "votes"), {
+                    flavor: selectedFlavor,
+                    createdAt: new Date()
+                });
+                
+                // Esconder formulario y mostrar gracias
+                document.querySelectorAll('.vote-option').forEach(el => el.style.display = 'none');
+                btn.style.display = 'none';
+                document.getElementById('voteSuccess').style.display = 'block';
+
+            } catch (error) {
+                alert("Error al guardar voto: " + error.message);
+                btn.innerText = originalText; btn.disabled = false;
+            }
+        });
+
+        // Enviar Feedback
+        document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "Enviando..."; btn.disabled = true;
+
+            const rating = document.querySelector('input[name="rating"]:checked').value;
+            const comment = document.getElementById('feedComment').value;
+
+            try {
+                await addDoc(collection(db, "feedback"), {
+                    rating: parseInt(rating),
+                    comment: comment,
+                    createdAt: new Date()
+                });
+                
+                // Esconder formulario y mostrar gracias
+                document.querySelector('.stars').style.display = 'none';
+                document.getElementById('feedComment').style.display = 'none';
+                btn.style.display = 'none';
+                document.getElementById('feedSuccess').style.display = 'block';
+
+            } catch (error) {
+                alert("Error al enviar comentarios: " + error.message);
+                btn.innerText = originalText; btn.disabled = false;
+            }
+        });
+
+    </script>
+</body>
+</html>
